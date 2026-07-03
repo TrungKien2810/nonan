@@ -12,8 +12,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-07-03T13:59:28+0700",
-    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.46.100.v20260624-0231, environment: Java 21.0.11 (Eclipse Adoptium)"
+    date = "2026-07-03T14:08:00+0700",
+    comments = "version: 1.6.3, compiler: javac, environment: Java 17.0.12 (Oracle Corporation)"
 )
 @Component
 public class MomentMapperImpl implements MomentMapper {
@@ -30,13 +30,13 @@ public class MomentMapperImpl implements MomentMapper {
         MomentResponse.MomentResponseBuilder momentResponse = MomentResponse.builder();
 
         momentResponse.groupId( momentGroupId( moment ) );
-        momentResponse.createdBy( userMapper.toResponse( moment.getCreatedBy() ) );
-        momentResponse.description( moment.getDescription() );
         momentResponse.id( moment.getId() );
+        momentResponse.title( moment.getTitle() );
+        momentResponse.description( moment.getDescription() );
         momentResponse.imageUrl( moment.getImageUrl() );
         momentResponse.location( moment.getLocation() );
         momentResponse.momentDate( moment.getMomentDate() );
-        momentResponse.title( moment.getTitle() );
+        momentResponse.createdBy( userMapper.toResponse( moment.getCreatedBy() ) );
 
         momentResponse.participantCount( moment.getParticipants() != null ? moment.getParticipants().size() : 0 );
 
@@ -52,13 +52,13 @@ public class MomentMapperImpl implements MomentMapper {
         MomentDetailResponse.MomentDetailResponseBuilder momentDetailResponse = MomentDetailResponse.builder();
 
         momentDetailResponse.groupId( momentGroupId( moment ) );
-        momentDetailResponse.createdBy( userMapper.toResponse( moment.getCreatedBy() ) );
-        momentDetailResponse.description( moment.getDescription() );
         momentDetailResponse.id( moment.getId() );
+        momentDetailResponse.title( moment.getTitle() );
+        momentDetailResponse.description( moment.getDescription() );
         momentDetailResponse.imageUrl( moment.getImageUrl() );
         momentDetailResponse.location( moment.getLocation() );
         momentDetailResponse.momentDate( moment.getMomentDate() );
-        momentDetailResponse.title( moment.getTitle() );
+        momentDetailResponse.createdBy( userMapper.toResponse( moment.getCreatedBy() ) );
 
         return momentDetailResponse.build();
     }

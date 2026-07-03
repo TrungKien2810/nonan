@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FEA800; /* Locket-like vibrant yellow/orange */
+  --color-primary-dark: #D48C00;
+  
+  --color-surface: #1E1E1E;
+  --color-surface-hover: #2C2C2C;
+  --color-background: #000000;
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Locket style requires hiding scrollbars but keeping functionality */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  /* Locket glossy/glass effect */
+  .glass-panel {
+    @apply bg-white/10 backdrop-blur-md border border-white/10;
+  }
+}
+
+/* Safe area insets for notched phones */
+html, body, #root {
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
